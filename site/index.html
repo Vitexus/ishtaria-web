@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Návrh webu Ishtaria</title>
+<meta name="ishtaria-servers" content="/api">
 <meta name="description" content="Najdi nesmrtelnost. Online svět na planetě velikosti Země. Zdarma, hraje se přímo v prohlížeči.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +73,8 @@ p { margin: 0; }
 .bar nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; }
 .bar nav a:not(.btn):hover { color: var(--gold-hi); }
 .bar .btn { padding: .62em 1.3em; font-size: .98rem; }
+.lang { font: 700 .9rem/1 var(--display); letter-spacing: .06em; color: var(--ink); cursor: pointer; padding: .55em .8em; border-radius: 12px; border: 0; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px var(--glass-hi); }
+.lang:hover { color: var(--gold-hi); }
 .menu { display: none; margin-left: auto; position: relative; }
 .menu summary { list-style: none; cursor: pointer; padding: .5em 1em; border-radius: 12px; background: rgba(255, 255, 255, .12); font-weight: 700; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -89,6 +92,10 @@ p { margin: 0; }
 .phone-only { display: none !important; }
 .sendlink { margin-top: .9rem; }
 .sendlink .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-width: 560px; margin-top: 14px; padding: .8rem 1.4rem; }
+.stats div { display: flex; flex-direction: column; gap: .1rem; }
+.stats b { font: 700 1.7rem/1.1 var(--display); color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.stats span { font-size: .88rem; color: var(--dim); line-height: 1.3; }
 .teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .teaser { display: flex; flex-direction: column; gap: .15rem; padding: .85rem 1.15rem; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .teaser:hover { transform: translateY(-3px); color: #fff; box-shadow: 0 24px 50px rgba(3, 7, 22, .45), inset 0 0 0 1px rgba(255, 215, 122, .6), inset 0 1px 0 rgba(255, 255, 255, .3); }
@@ -238,6 +245,7 @@ if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').ma
       <a href="#svet">Svět</a><a href="#pribeh">Příběh</a><a href="#mapa">Mapa</a><a href="#zacit">Jak začít</a><a href="#podpora">Podpora</a>
     </nav>
   </details>
+  <button type="button" class="lang" id="lang" aria-label="Language / Jazyk"></button>
 </header>
 
 <main>
@@ -259,6 +267,11 @@ if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').ma
           <a class="btn btn-glass" id="send-mail" href="mailto:?subject=Ishtaria%3A%20zahraj%20si%20na%20po%C4%8D%C3%ADta%C4%8Di&body=https%3A%2F%2Fishtaria.vitexsoftware.com%2F">E-mailem</a>
         </div>
       </div>
+    </div>
+    <div class="stats glass" id="stats" role="group" aria-label="Statistika hry">
+      <div><b id="st-players">—</b><span>Hráčů celkem</span></div>
+      <div><b id="st-online">—</b><span>Právě online</span></div>
+      <div><b id="st-servers">—</b><span>Aktivní servery</span></div>
     </div>
   </div>
   <div class="wrap">
@@ -382,8 +395,8 @@ if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').ma
         <h3 style="margin:0">Radši si hru stáhnout?</h3>
         <div class="os" role="tablist" aria-label="Operační systém">
           <button type="button" role="tab" id="os-linux" aria-controls="p-linux" aria-selected="true">Linux</button>
-          <button type="button" role="tab" id="os-win" aria-controls="p-win" aria-selected="false">Windows</button>
-          <button type="button" role="tab" id="os-mac" aria-controls="p-mac" aria-selected="false">macOS</button>
+          <button type="button" role="tab" id="os-win" aria-controls="p-win" aria-selected="false">Windows (experimentální)</button>
+          <button type="button" role="tab" id="os-mac" aria-controls="p-mac" aria-selected="false">macOS (experimentální)</button>
         </div>
         <div class="pane" id="p-linux" role="tabpanel" aria-labelledby="os-linux">
           <p>Debian 13 nebo Ubuntu 26.04. Tohle je plně podporovaná verze.</p>
@@ -398,12 +411,12 @@ sudo apt update && sudo apt install ishtaria-client</pre>
           </div>
         </div>
         <div class="pane" id="p-win" role="tabpanel" aria-labelledby="os-win" hidden>
-          <p>Doporučujeme hrát v prohlížeči. Verze pro Windows není podepsaná ani otestovaná, systém tě před ní varuje.</p>
-          <a class="btn btn-glass" href="https://github.com/Vitexus/ishtaria-client/releases/download/v0.5.1/ishtaria-client.windows-x86_64.exe">Stáhnout pro Windows (0.5.1)</a>
+          <p>Experimentální verze. Doporučujeme hrát v prohlížeči nebo na Linuxu. Verze pro Windows není podepsaná ani otestovaná, systém tě před ní varuje.</p>
+          <a class="btn btn-glass" href="https://github.com/Vitexus/ishtaria-client/releases/download/v0.5.1/ishtaria-client.windows-x86_64.exe">Stáhnout pro Windows (experimentální, 0.5.1)</a>
         </div>
         <div class="pane" id="p-mac" role="tabpanel" aria-labelledby="os-mac" hidden>
-          <p>Doporučujeme hrát v prohlížeči. Verze pro macOS není podepsaná ani otestovaná, systém tě před ní varuje.</p>
-          <a class="btn btn-glass" href="https://github.com/Vitexus/ishtaria-client/releases/download/v0.5.1/ishtaria-client.macos.zip">Stáhnout pro macOS (0.5.1)</a>
+          <p>Experimentální verze. Doporučujeme hrát v prohlížeči nebo na Linuxu. Verze pro macOS není podepsaná ani otestovaná, systém tě před ní varuje.</p>
+          <a class="btn btn-glass" href="https://github.com/Vitexus/ishtaria-client/releases/download/v0.5.1/ishtaria-client.macos.zip">Stáhnout pro macOS (experimentální, 0.5.1)</a>
         </div>
       </div>
     </div>
@@ -449,11 +462,45 @@ sudo apt update && sudo apt install ishtaria-client</pre>
 </footer>
 
 <script type="module">
+import { EN, ELDER_EN, EPIC_EN, CITIES_EN } from './i18n.js';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = document.documentElement.classList.contains('touch');
 const thin = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.connection && navigator.connection.saveData);
+/* Jazyk: ?lang=, uložená volba, jinak podle prohlížeče (čeština a slovenština česky, ostatní anglicky) */
+let lang = new URLSearchParams(location.search).get('lang') || '';
+if (!lang) { try { lang = localStorage.getItem('lang') || ''; } catch {} }
+if (lang !== 'cs' && lang !== 'en') lang = /^(cs|sk)\b/i.test(navigator.language || '') ? 'cs' : 'en';
+const T = s => (lang === 'en' && EN[s]) || s;
+const DYN = new Set(['line', 'q-text', 'q-akk', 'city-name', 'city-text', 'city-source', 'choices', 'shot-cap', 'voice', 'voice-msg', 'cities', 'lang', 'st-players', 'st-online', 'st-servers']);
+const ATTRS = ['alt', 'aria-label', 'data-cap', 'title'];
+const origText = new WeakMap();
+function translateStatic() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode(n) {
+    for (let e = n.parentElement; e; e = e.parentElement) { if (/^(SCRIPT|STYLE|PRE)$/.test(e.tagName) || DYN.has(e.id)) return NodeFilter.FILTER_REJECT; }
+    return n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  } });
+  for (let n; (n = walker.nextNode());) {
+    if (!origText.has(n)) origText.set(n, n.data);
+    const o = origText.get(n), key = o.replace(/\s+/g, ' ').trim(), lead = o.match(/^\s*/)[0], trail = o.match(/\s*$/)[0];
+    n.data = lang === 'en' && EN[key] ? lead + EN[key] + trail : o;
+  }
+  for (const el of document.querySelectorAll('[alt],[aria-label],[data-cap],[title]')) {
+    if (DYN.has(el.id) || el.classList.contains('pin')) continue;
+    for (const a of ATTRS) {
+      if (!el.hasAttribute(a)) continue;
+      if (!el.hasAttribute('data-cs-' + a)) el.setAttribute('data-cs-' + a, el.getAttribute(a));
+      const cs = el.getAttribute('data-cs-' + a);
+      el.setAttribute(a, lang === 'en' && EN[cs] ? EN[cs] : cs);
+    }
+  }
+  document.documentElement.lang = lang;
+  document.title = T('Návrh webu Ishtaria');
+  document.querySelector('meta[name=description]').content = T('Najdi nesmrtelnost. Online svět na planetě velikosti Země. Zdarma, hraje se přímo v prohlížeči.');
+  $('lang').textContent = lang === 'en' ? 'CS' : 'EN';
+  $('lang').title = lang === 'en' ? 'Česky' : 'English';
+}
 const testStill = new URLSearchParams(location.search).get('still') === '1';
 
 /* Pozadí: počítač dostane živou 3D scénu, telefon a slabé zařízení prolínané snímky stejné scény */
@@ -493,12 +540,12 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const LINK = 'https://ishtaria.vitexsoftware.com/';
 async function copyLink(btn) {
   const old = btn.textContent;
-  try { await navigator.clipboard.writeText(LINK); btn.textContent = 'Zkopírováno'; }
+  try { await navigator.clipboard.writeText(LINK); btn.textContent = T('Zkopírováno'); }
   catch { btn.textContent = LINK; }
   setTimeout(() => { btn.textContent = old; }, 2600);
 }
 $('send-share').addEventListener('click', async e => {
-  if (navigator.share) { try { await navigator.share({ title: 'Ishtaria', text: 'Zahraj si na počítači', url: LINK }); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  if (navigator.share) { try { await navigator.share({ title: 'Ishtaria', text: T('Zahraj si na počítači'), url: LINK }); return; } catch (x) { if (x.name === 'AbortError') return; } }
   copyLink(e.currentTarget);
 });
 $('send-copy').addEventListener('click', e => copyLink(e.currentTarget));
@@ -509,10 +556,10 @@ let shot = 0, shotClock = null;
 function showShot(i) {
   shot = (i + shotImgs.length) % shotImgs.length;
   shotImgs.forEach((im, n) => { im.classList.toggle('on', n === shot); if (n === shot) im.loading = 'eager'; });
-  $('shot-cap').textContent = shotImgs[shot].dataset.cap;
+  $('shot-cap').textContent = shotImgs[shot].getAttribute('data-cap');
   [...pager.children].forEach((b, n) => b.setAttribute('aria-current', n === shot ? 'true' : 'false'));
 }
-shotImgs.forEach((im, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Snímek ' + (i + 1)); b.addEventListener('click', () => { showShot(i); clearInterval(shotClock); }); pager.appendChild(b); });
+shotImgs.forEach((im, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T('Snímek') + ' ' + (i + 1)); b.addEventListener('click', () => { showShot(i); clearInterval(shotClock); }); pager.appendChild(b); });
 showShot(0);
 if (!reduced) shotClock = setInterval(() => showShot(shot + 1), 6000);
 function lbShow() { $('lb-img').src = shotImgs[shot].src; $('lb-img').alt = shotImgs[shot].alt; }
@@ -530,22 +577,31 @@ const ELDER = {
 };
 const ASK = [['men', 'Jak byli stvořeni lidé?'], ['death', 'Proč umíráme?'], ['flood', 'Pověz mi o potopě.']];
 const VOICE = 'https://ishtaria.vitexsoftware.com/api/story/media/gilgamesh/media/voice/cs/elder_tales_man.';
-let curLine = 'greet', audio = null;
+let curLine = 'greet', audio = null, ended = false;
+const elder = k => lang === 'en' ? ELDER_EN[k] : ELDER[k];
 const stopVoice = () => { if (audio) { audio.pause(); audio = null; } };
-function choices(ended) {
+function choices() {
   const box = $('choices'); box.textContent = '';
-  const add = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', f); box.appendChild(b); };
+  const add = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = T(t); b.addEventListener('click', f); box.appendChild(b); };
   if (ended) { add('Posadit se znovu', () => say('greet')); return; }
   ASK.forEach(a => add(a[1], () => say(a[0])));
-  add('Pokoj s tebou, starý otče.', () => { stopVoice(); $('line').textContent = 'Starý otec přikývne a dál mlčky hledí na trh.'; $('voice').hidden = true; $('voice-msg').textContent = ''; choices(true); });
+  add('Pokoj s tebou, starý otče.', () => { stopVoice(); ended = true; talk(); });
 }
-function say(k) { stopVoice(); curLine = k; $('line').textContent = ELDER[k]; $('voice').hidden = false; $('voice').textContent = 'Poslechnout hlas'; $('voice-msg').textContent = ''; choices(false); }
+function talk() {
+  $('line').textContent = ended ? T('Starý otec přikývne a dál mlčky hledí na trh.') : elder(curLine);
+  /* Hlas ve hře je zatím jen česky */
+  $('voice').hidden = ended || lang === 'en';
+  $('voice').textContent = T(audio ? 'Zastavit hlas' : 'Poslechnout hlas');
+  $('voice-msg').textContent = '';
+  choices();
+}
+function say(k) { stopVoice(); curLine = k; ended = false; talk(); }
 $('voice').addEventListener('click', e => {
   const b = e.currentTarget;
-  if (audio) { stopVoice(); b.textContent = 'Poslechnout hlas'; return; }
-  audio = new Audio(VOICE + curLine + '.ogg'); b.textContent = 'Zastavit hlas';
-  audio.addEventListener('ended', () => { audio = null; b.textContent = 'Poslechnout hlas'; });
-  audio.play().catch(() => { audio = null; b.textContent = 'Poslechnout hlas'; $('voice-msg').textContent = 'V tomhle náhledu se hlas nenačetl. Na ostrém webu půjde z vlastního serveru.'; });
+  if (audio) { stopVoice(); b.textContent = T('Poslechnout hlas'); return; }
+  audio = new Audio(VOICE + curLine + '.ogg'); b.textContent = T('Zastavit hlas');
+  audio.addEventListener('ended', () => { audio = null; b.textContent = T('Poslechnout hlas'); });
+  audio.play().catch(() => { audio = null; b.textContent = T('Poslechnout hlas'); $('voice-msg').textContent = T('V tomhle náhledu se hlas nenačetl. Na ostrém webu půjde z vlastního serveru.'); });
 });
 say('greet');
 
@@ -559,8 +615,8 @@ const EPIC = [
   ['Prohlédni hradby Uruku — terasu základů a pálenou cihlu: to je dílo Gilgameše.', 'ūru ša Uruk — šupšuqat ušši — šipir Gilgāmeš']
 ];
 const qp = $('q-pager'); let qi = 0, qClock = null;
-function showQ(i) { qi = (i + EPIC.length) % EPIC.length; $('q-text').textContent = EPIC[qi][0]; $('q-akk').textContent = EPIC[qi][1]; [...qp.children].forEach((b, n) => b.setAttribute('aria-current', n === qi ? 'true' : 'false')); }
-EPIC.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Úryvek ' + (i + 1)); b.addEventListener('click', () => { showQ(i); clearInterval(qClock); }); qp.appendChild(b); });
+function showQ(i) { qi = (i + EPIC.length) % EPIC.length; $('q-text').textContent = lang === 'en' ? EPIC_EN[qi] : EPIC[qi][0]; $('q-akk').textContent = EPIC[qi][1]; [...qp.children].forEach((b, n) => b.setAttribute('aria-current', n === qi ? 'true' : 'false')); }
+EPIC.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T('Úryvek') + ' ' + (i + 1)); b.addEventListener('click', () => { showQ(i); clearInterval(qClock); }); qp.appendChild(b); });
 showQ(0);
 if (!reduced) qClock = setInterval(() => showQ(qi + 1), 8000);
 
@@ -575,20 +631,24 @@ const CITIES = [
   ['Lagaš', 716, 836, 'Město na východ od Uruku, se sochou Gilgameše.', 'Místo z příběhu hry.']
 ];
 const mapIn = $('map-in'), pins = [], chips = [];
+let curCity = 0, curZoom = 1.8;
+const cityName = i => lang === 'en' ? CITIES_EN[i][0] : CITIES[i][0];
 function zoomTo(c, Z) {
   const box = mapIn.parentNode, m = box.clientWidth, h = box.clientHeight, full = m * 1466 / 1377;
   const tx = clamp(m / 2 - c[1] / 1377 * m * Z, m - m * Z, 0), ty = clamp(h / 2 - c[2] / 1466 * full * Z, Math.min(h - full * Z, 0), 0);
   mapIn.style.setProperty('--z', Z); mapIn.style.transform = `translate(${tx}px,${ty}px) scale(${Z})`;
 }
 function pick(i, Z) {
-  const c = CITIES[i]; $('city-name').textContent = c[0]; $('city-text').textContent = c[3]; $('city-source').textContent = c[4];
+  curCity = i; curZoom = Z;
+  const c = CITIES[i], e = CITIES_EN[i], en = lang === 'en';
+  $('city-name').textContent = en ? e[0] : c[0]; $('city-text').textContent = en ? e[1] : c[3]; $('city-source').textContent = en ? e[2] : c[4];
   pins.forEach((p, n) => p.classList.toggle('on', n === i)); chips.forEach((b, n) => b.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
   zoomTo(c, Z);
 }
 CITIES.forEach((c, i) => {
-  const p = document.createElement('button'); p.type = 'button'; p.className = 'pin'; p.setAttribute('aria-label', c[0]); p.title = c[0]; p.style.left = c[1] / 13.77 + '%'; p.style.top = c[2] / 14.66 + '%';
+  const p = document.createElement('button'); p.type = 'button'; p.className = 'pin'; p.setAttribute('aria-label', c[0]); p.title = c[0]; p.dataset.i = i; p.style.left = c[1] / 13.77 + '%'; p.style.top = c[2] / 14.66 + '%';
   p.addEventListener('click', () => pick(i, 2.6)); mapIn.appendChild(p); pins.push(p);
-  const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.addEventListener('click', () => pick(i, 2.6)); li.appendChild(b); $('cities').appendChild(li); chips.push(b);
+  const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.dataset.i = i; b.addEventListener('click', () => pick(i, 2.6)); li.appendChild(b); $('cities').appendChild(li); chips.push(b);
 });
 $('map-reset').addEventListener('click', () => { mapIn.style.transform = ''; mapIn.style.setProperty('--z', 1); });
 pick(0, 1.8);
@@ -599,9 +659,43 @@ function pickOs(k) { for (const o in tabs) { $('os-' + o).setAttribute('aria-sel
 for (const o in tabs) $('os-' + o).addEventListener('click', () => pickOs(o));
 pickOs(/Windows/.test(navigator.userAgent) ? 'win' : /Mac OS|iPhone|iPad/.test(navigator.userAgent) ? 'mac' : 'linux');
 document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Zkopírováno'; } catch { b.textContent = 'Označ a zkopíruj ručně'; }
-  setTimeout(() => { b.textContent = 'Kopírovat'; }, 2400);
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = T('Zkopírováno'); } catch { b.textContent = T('Označ a zkopíruj ručně'); }
+  setTimeout(() => { b.textContent = T('Kopírovat'); }, 2400);
 }));
+
+/* Statistika: každý známý server (meta ishtaria-servers, adresy oddělené čárkou; /api je server tohoto portálu)
+   vydává veřejné GET /stats. Čísla sčítáme jen z těch, které odpověděly; ty se počítají jako aktivní. */
+const STATS_SERVERS = (document.querySelector('meta[name=ishtaria-servers]')?.content || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
+const fmt = n => n.toLocaleString(lang === 'en' ? 'en' : 'cs');
+async function loadStats() {
+  if (!STATS_SERVERS.length) { $('stats').hidden = true; return; }
+  const got = (await Promise.allSettled(STATS_SERVERS.map(u =>
+    fetch(u + '/stats', { signal: AbortSignal.timeout(5000), cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status))))
+  ).filter(r => r.status === 'fulfilled' && Number.isFinite(r.value.players) && Number.isFinite(r.value.online)).map(r => r.value);
+  $('st-servers').textContent = fmt(got.length);
+  $('st-players').textContent = got.length ? fmt(got.reduce((a, g) => a + g.players, 0)) : '—';
+  $('st-online').textContent = got.length ? fmt(got.reduce((a, g) => a + g.online, 0)) : '—';
+}
+loadStats();
+setInterval(() => { if (!document.hidden) loadStats(); }, 60000);
+
+/* Přepnutí jazyka */
+function applyLang() {
+  translateStatic();
+  showShot(shot); showQ(qi); stopVoice(); talk();
+  pins.forEach(p => { const n = cityName(+p.dataset.i); p.setAttribute('aria-label', n); p.title = n; });
+  chips.forEach(b => { b.textContent = cityName(+b.dataset.i); });
+  pick(curCity, curZoom);
+  [...pager.children].forEach((b, n) => b.setAttribute('aria-label', T('Snímek') + ' ' + (n + 1)));
+  [...qp.children].forEach((b, n) => b.setAttribute('aria-label', T('Úryvek') + ' ' + (n + 1)));
+}
+$('lang').addEventListener('click', () => {
+  lang = lang === 'en' ? 'cs' : 'en';
+  try { localStorage.setItem('lang', lang); } catch {}
+  applyLang();
+  loadStats();
+});
+if (lang === 'en') applyLang(); else translateStatic();
 window.__pageReady = true;
 </script>
 </body>

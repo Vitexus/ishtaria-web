@@ -33,6 +33,13 @@ package installed `/play/` answers 404.
 Adding a package to the download table: add it to `packages` in `site.json` and a `pkg_<name>`
 text to **both** language files, then `make test`.
 
+## Player and server statistics
+
+The hero of `site/index.html` shows total players, players online and active servers. The browser asks every server in
+`<meta name="ishtaria-servers" content="/api, https://other.example/api">` for its public `GET /stats` (ishtaria-server),
+sums the answers of those that respond within 5 s (they count as active) and refreshes every minute. `/api` is the
+game server behind the portal. Add the address of each further known server (it must answer CORS, `/stats` does).
+
 ## Development
 
 ```sh
