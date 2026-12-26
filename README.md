@@ -75,4 +75,4 @@ CI: `.github/workflows/ci.yml` (the tests, on the GitHub mirror) and `debian/Jen
 
 MIT. Bundled third-party assets, if ever added, keep their own licenses.
 
-**Map of Sumer:** `static/sumer-map-<lang>.jpg` are copies of the maps drawn by `make sumer-map` in `ishtaria-datadisk-gilgamesh` (`maps/sumer.<lang>.png`). After the game has grown, redraw them there and convert them again (JPEG, quality 88) before a release.
+**Maps:** `site/img/sumer-map-<lang>.jpg` and `site/img/trade-map-<lang>.jpg` are copies of the maps drawn by `make sumer-map` and `make trade-map` in `ishtaria-datadisk-gilgamesh` (`maps/sumer.<lang>.png`, `maps/trade.<lang>.png`). After the game has grown, redraw them there and convert them again (JPEG, quality 88) before a release.
